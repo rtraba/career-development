@@ -1,29 +1,15 @@
 # Applied AI & Product Engineering
 
-When does adding AI improve a product enough to justify its cost and failure modes? This repository tracks how a product question becomes a software experiment and how the evidence changes the decision.
+This repository follows my professional development over time. I want to build on my experience in software engineering, solution architecture and product development in DeFi, update my skills and improve my prospects in the job market.
 
-**Kickoff · 22 December 2026** — The project framework is in place. [Cycle 1](docs/roadmap.md) is a proposal awaiting selection of the first experiment. No experiment has started in this repository.
+## What I want to learn
 
-| Start here | What you can inspect |
-| --- | --- |
-| [Project charter and baseline](docs/project.md) | The skills being developed, what is already known and what still needs evidence |
-| [Proposed roadmap](docs/roadmap.md) | Four reviews, the planned deliverables and the rule for continuing or stopping |
-| [Decision log](docs/decisions.md) | Choices, alternatives and the conditions for revisiting them |
-| [Working agreement](AGENTS.md) | How the owner and assisting agents review work and resume a session |
+My target is **Applied AI & Product Engineering**. I want to make better decisions about what to build, design and implement solutions, and judge where AI helps. Part of that learning is using AI in my daily work, starting with how I plan, weigh options and follow through.
 
-## What counts as progress?
+## How I use this repository
 
-| Stage | Evidence |
-| --- | --- |
-| Define the problem | A user need, a constraint and a reason to act |
-| Choose a test | The simplest baseline, a success criterion and a stopping rule |
-| Run the experiment | Reproducible examples, observed failures and a comparison with the baseline |
-| Decide | Ship, revise or stop, with the trade-off explained |
+I use [GitHub Projects](https://github.com/users/rtraba/projects/1/views/1) to see what I’m working on and [Issues](https://github.com/rtraba/career-development/issues) to keep the context behind each activity. A book, a question worth exploring or a project can each be a useful next step.
 
-A well-supported decision to stop is a valid outcome. Reading, generating code and setting up tools can support an experiment. The evidence is what someone else can check.
+I discuss progress and priorities with an AI assistant. The [working agreement](AGENTS.md) explains how we keep the record useful with minimal effort. The goal is to spend my time learning and applying what I learn.
 
-## Follow the work
-
-[Issues](https://github.com/rtraba/career-development/issues) track accepted work and link to results. The [project board](https://github.com/users/rtraba/projects/1/views/1) is a working view. An implementation can live in a separate repository if the issue links to a specific revision and explains how to reproduce the result.
-
-The owner sets priorities and accepts the evidence. Agents identify their contributions. Only public or synthetic examples belong here.
+Over time, the record can show which resources I considered, what changed my thinking and what I built along the way. Links to work published elsewhere can become part of a professional portfolio.
