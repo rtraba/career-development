@@ -1,0 +1,214 @@
+{
+  "version": "0.1",
+  "revision": 7,
+  "recordedAt": "2026-05-04T12:00:00Z",
+  "person": {"id":"person01","zone":"Etc/UTC"},
+  "contexts": [
+    {
+      "id": "pref",
+      "kind": "preference",
+      "text": "I enjoy walking with a friend.",
+      "asOf": "2026-05-04",
+      "source": "Owner",
+      "confirmed": true
+    }
+  ],
+  "verticals": [
+    {"id":"health","name":"Health","meaning":"Maintain movement"},
+    {"id":"bonds","name":"Relationships","meaning":"Stay in contact"}
+  ],
+  "capabilities": [
+    {
+      "id": "choose",
+      "action": "Choose between two designs",
+      "context": "design-review",
+      "success": "Explain trade-offs and defend a choice",
+      "knowledge": ["tradeoffs"]
+    }
+  ],
+  "knowledge": [{"id":"tradeoffs","name":"Design trade-offs","description":"Trade-offs between complexity and reliability"}],
+  "relations": [],
+  "resources": [],
+  "evidence": [
+    {
+      "id": "em",
+      "summary": "Last walk",
+      "observedOn": "2026-05-01",
+      "kind": "self_report",
+      "source": "Synthetic owner",
+      "locator": null
+    },
+    {
+      "id": "ec",
+      "summary": "Last meaningful contact",
+      "observedOn": "2026-04-29",
+      "kind": "self_report",
+      "source": "Synthetic owner",
+      "locator": null
+    },
+    {
+      "id": "es",
+      "summary": "Explained a standard case in an interview",
+      "observedOn": "2026-05-02",
+      "kind": "self_report",
+      "source": "Synthetic owner",
+      "locator": null
+    }
+  ],
+  "assessments": [
+    {
+      "id": "assessment",
+      "capability": "choose",
+      "asOf": "2026-05-02",
+      "context": "design-review",
+      "mode": "unaided",
+      "levels": {"understanding":null,"execution":null,"judgment":2,"transfer":null,"fluency":null},
+      "confidence": "medium",
+      "basis": ["es"],
+      "rationale": "Selected a standard approach, exceptions untested.",
+      "confirmed": true
+    }
+  ],
+  "profiles": [
+    {
+      "id": "designer",
+      "name": "Design reviewer",
+      "requirements": [
+        {
+          "capability": "choose",
+          "context": "design-review",
+          "mode": "unaided",
+          "minimum": {"understanding":null,"execution":null,"judgment":3,"transfer":null,"fluency":null},
+          "essential": true,
+          "weight": 2,
+          "freshDays": 90
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "moveGoal",
+      "vertical": "health",
+      "priority": 4,
+      "why": "Keep a regular movement habit",
+      "status": "active",
+      "kind": "balance"
+    },
+    {
+      "id": "connectGoal",
+      "vertical": "bonds",
+      "priority": 3,
+      "why": "Maintain contact",
+      "status": "active",
+      "kind": "balance"
+    },
+    {
+      "id": "skillGoal",
+      "kind": "development",
+      "status": "active",
+      "profile": "designer",
+      "priority": 5,
+      "why": "Improve design choices"
+    }
+  ],
+  "rules": [
+    {
+      "id": "move",
+      "target": "moveGoal",
+      "name": "Movement",
+      "meaning": "Owner confirms intentional physical activity.",
+      "kind": "care",
+      "policy": "max_gap",
+      "unit": "day",
+      "span": 3,
+      "threshold": null,
+      "since": "2026-04-01",
+      "warningPct": 65
+    },
+    {
+      "id": "connect",
+      "target": "connectGoal",
+      "name": "Contact",
+      "meaning": "Owner confirms a meaningful exchange.",
+      "kind": "care",
+      "policy": "max_gap",
+      "unit": "day",
+      "span": 7,
+      "threshold": null,
+      "since": "2026-04-01",
+      "warningPct": 65
+    }
+  ],
+  "coverage": [
+    {"id":"cm","rule":"move","from":"2026-05-02","to":"2026-05-04","source":"Owner confirmed through cutoff"},
+    {"id":"cc","rule":"connect","from":"2026-04-30","to":"2026-05-04","source":"Owner confirmed through cutoff"}
+  ],
+  "signals": [
+    {"id":"sm","rule":"move","day":"2026-05-01","value":1,"experience":null,"basis":"em"},
+    {"id":"sc","rule":"connect","day":"2026-04-29","value":1,"experience":null,"basis":"ec"}
+  ],
+  "proposals": [
+    {
+      "id": "walk",
+      "title": "Walk with a friend",
+      "targets": ["moveGoal","connectGoal"],
+      "minutes": 30,
+      "hypothesis": "Combines movement and meaningful contact.",
+      "check": "Confirm each independently.",
+      "state": "eligible",
+      "origin": "owner",
+      "source": "Synthetic example",
+      "energy": 1,
+      "activityKind": "practice",
+      "capabilities": [],
+      "resources": [],
+      "forecasts": [{"rule":"move","value":1},{"rule":"connect","value":1}],
+      "effects": [
+        {"vertical":"health","impact":"supports","note":"Movement"},
+        {"vertical":"bonds","impact":"supports","note":"Conversation"}
+      ],
+      "constraints": []
+    },
+    {
+      "id": "solo",
+      "title": "Short solo walk",
+      "targets": ["moveGoal"],
+      "minutes": 15,
+      "hypothesis": "A walk qualifies for movement.",
+      "check": "Confirm movement.",
+      "state": "eligible",
+      "origin": "owner",
+      "source": "Synthetic example",
+      "energy": 1,
+      "activityKind": "practice",
+      "capabilities": [],
+      "resources": [],
+      "forecasts": [{"rule":"move","value":1}],
+      "effects": [],
+      "constraints": []
+    },
+    {
+      "id": "design",
+      "title": "Compare two design options",
+      "targets": ["skillGoal"],
+      "minutes": 40,
+      "hypothesis": "Practice identifying design exceptions.",
+      "check": "Explain which change would reverse the choice.",
+      "state": "eligible",
+      "origin": "owner",
+      "source": "Synthetic example",
+      "energy": 1,
+      "activityKind": "practice",
+      "capabilities": ["choose"],
+      "resources": [],
+      "forecasts": [],
+      "effects": [],
+      "constraints": []
+    }
+  ],
+  "days": [{"id":"today","day":"2026-05-04","budget":45,"energy":2}],
+  "decisions": [],
+  "experiences": [],
+  "reviews": []
+}

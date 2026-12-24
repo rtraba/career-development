@@ -1,0 +1,442 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Private owner snapshot 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "revision",
+    "recordedAt",
+    "person",
+    "contexts",
+    "verticals",
+    "capabilities",
+    "knowledge",
+    "relations",
+    "resources",
+    "evidence",
+    "assessments",
+    "profiles",
+    "targets",
+    "rules",
+    "coverage",
+    "signals",
+    "proposals",
+    "days",
+    "decisions",
+    "experiences",
+    "reviews"
+  ],
+  "properties": {
+    "version": {"const":"0.1"},
+    "revision": {"type":"integer","minimum":0,"maximum":2147483647},
+    "recordedAt": {"type":"string","format":"date-time"},
+    "person": {"$ref":"#/$defs/Person"},
+    "contexts": {"type":"array","items":{"$ref":"#/$defs/Context"},"minItems":0,"uniqueItems":true},
+    "verticals": {"type":"array","items":{"$ref":"#/$defs/Vertical"},"minItems":0,"uniqueItems":true},
+    "capabilities": {"type":"array","items":{"$ref":"#/$defs/Capability"},"minItems":0,"uniqueItems":true},
+    "knowledge": {"type":"array","items":{"$ref":"#/$defs/Knowledge"},"minItems":0,"uniqueItems":true},
+    "relations": {"type":"array","items":{"$ref":"#/$defs/Relation"},"minItems":0,"uniqueItems":true},
+    "resources": {"type":"array","items":{"$ref":"#/$defs/Resource"},"minItems":0,"uniqueItems":true},
+    "evidence": {"type":"array","items":{"$ref":"#/$defs/Evidence"},"minItems":0,"uniqueItems":true},
+    "assessments": {"type":"array","items":{"$ref":"#/$defs/Assessment"},"minItems":0,"uniqueItems":true},
+    "profiles": {"type":"array","items":{"$ref":"#/$defs/Profile"},"minItems":0,"uniqueItems":true},
+    "targets": {"type":"array","items":{"$ref":"#/$defs/Target"},"minItems":0,"uniqueItems":true},
+    "rules": {"type":"array","items":{"$ref":"#/$defs/Rule"},"minItems":0,"uniqueItems":true},
+    "coverage": {"type":"array","items":{"$ref":"#/$defs/Coverage"},"minItems":0,"uniqueItems":true},
+    "signals": {"type":"array","items":{"$ref":"#/$defs/Signal"},"minItems":0,"uniqueItems":true},
+    "proposals": {"type":"array","items":{"$ref":"#/$defs/Proposal"},"minItems":0,"uniqueItems":true},
+    "days": {"type":"array","items":{"$ref":"#/$defs/Day"},"minItems":0,"uniqueItems":true},
+    "decisions": {"type":"array","items":{"$ref":"#/$defs/Decision"},"minItems":0,"uniqueItems":true},
+    "experiences": {"type":"array","items":{"$ref":"#/$defs/Experience"},"minItems":0,"uniqueItems":true},
+    "reviews": {"type":"array","items":{"$ref":"#/$defs/Review"},"minItems":0,"uniqueItems":true}
+  },
+  "$defs": {
+    "Person": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","zone"],
+      "properties": {"id":{"$ref":"#/$defs/Id"},"zone":{"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"}}
+    },
+    "Context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","kind","text","asOf","source","confirmed"],
+      "properties": {
+        "id": {"$ref":"#/$defs/Id"},
+        "kind": {"enum":["value","preference","identity","aspiration","constraint"]},
+        "text": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "asOf": {"type":"string","format":"date"},
+        "source": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "confirmed": {"type":"boolean"}
+      }
+    },
+    "Vertical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","name","meaning"],
+      "properties": {
+        "id": {"$ref":"#/$defs/Id"},
+        "name": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "meaning": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"}
+      }
+    },
+    "Capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","action","context","success","knowledge"],
+      "properties": {
+        "id": {"$ref":"#/$defs/Id"},
+        "action": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "context": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "success": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "knowledge": {"type":"array","items":{"$ref":"#/$defs/Id"},"minItems":0,"uniqueItems":true}
+      }
+    },
+    "Knowledge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","name","description"],
+      "properties": {
+        "id": {"$ref":"#/$defs/Id"},
+        "name": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "description": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"}
+      }
+    },
+    "Relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","from","to","kind"],
+      "properties": {
+        "id": {"$ref":"#/$defs/Id"},
+        "from": {"$ref":"#/$defs/Id"},
+        "to": {"$ref":"#/$defs/Id"},
+        "kind": {"enum":["part_of","supports","related"]}
+      }
+    },
+    "Resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","title","kind","locator","capabilities"],
+      "properties": {
+        "id": {"$ref":"#/$defs/Id"},
+        "title": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "kind": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "locator": {"anyOf":[{"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},{"type":"null"}]},
+        "capabilities": {"type":"array","items":{"$ref":"#/$defs/Id"},"minItems":0,"uniqueItems":true}
+      }
+    },
+    "Evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","kind","summary","source","observedOn","locator"],
+      "properties": {
+        "id": {"$ref":"#/$defs/Id"},
+        "kind": {"enum":["self_report","artifact","observation","reference"]},
+        "summary": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "source": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "observedOn": {"anyOf":[{"type":"string","format":"date"},{"type":"null"}]},
+        "locator": {"anyOf":[{"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},{"type":"null"}]}
+      }
+    },
+    "Assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","capability","asOf","context","mode","levels","confidence","basis","rationale","confirmed"],
+      "properties": {
+        "id": {"$ref":"#/$defs/Id"},
+        "capability": {"$ref":"#/$defs/Id"},
+        "asOf": {"type":"string","format":"date"},
+        "context": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "mode": {"enum":["unaided","ai","human","mixed","unspecified"]},
+        "levels": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["understanding","execution","judgment","transfer","fluency"],
+          "properties": {
+            "understanding": {"anyOf":[{"type":"integer","minimum":0,"maximum":4},{"type":"null"}]},
+            "execution": {"anyOf":[{"type":"integer","minimum":0,"maximum":4},{"type":"null"}]},
+            "judgment": {"anyOf":[{"type":"integer","minimum":0,"maximum":4},{"type":"null"}]},
+            "transfer": {"anyOf":[{"type":"integer","minimum":0,"maximum":4},{"type":"null"}]},
+            "fluency": {"anyOf":[{"type":"integer","minimum":0,"maximum":4},{"type":"null"}]}
+          }
+        },
+        "confidence": {"enum":["low","medium","high"]},
+        "basis": {"type":"array","items":{"$ref":"#/$defs/Id"},"minItems":1,"uniqueItems":true},
+        "rationale": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "confirmed": {"type":"boolean"}
+      }
+    },
+    "Profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","name","requirements"],
+      "properties": {
+        "id": {"$ref":"#/$defs/Id"},
+        "name": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["capability","context","mode","minimum","essential","weight","freshDays"],
+            "properties": {
+              "capability": {"$ref":"#/$defs/Id"},
+              "context": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+              "mode": {"enum":["unaided","ai","human","mixed","unspecified"]},
+              "minimum": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["understanding","execution","judgment","transfer","fluency"],
+                "properties": {
+                  "understanding": {"anyOf":[{"type":"integer","minimum":0,"maximum":4},{"type":"null"}]},
+                  "execution": {"anyOf":[{"type":"integer","minimum":0,"maximum":4},{"type":"null"}]},
+                  "judgment": {"anyOf":[{"type":"integer","minimum":0,"maximum":4},{"type":"null"}]},
+                  "transfer": {"anyOf":[{"type":"integer","minimum":0,"maximum":4},{"type":"null"}]},
+                  "fluency": {"anyOf":[{"type":"integer","minimum":0,"maximum":4},{"type":"null"}]}
+                }
+              },
+              "essential": {"type":"boolean"},
+              "weight": {"type":"integer","minimum":1,"maximum":5},
+              "freshDays": {"anyOf":[{"type":"integer","minimum":1,"maximum":36500},{"type":"null"}]}
+            }
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "Target": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id","status","priority","why","kind","profile"],
+          "properties": {
+            "id": {"$ref":"#/$defs/Id"},
+            "status": {"enum":["draft","active","paused","retired"]},
+            "priority": {"type":"integer","minimum":1,"maximum":5},
+            "why": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+            "kind": {"const":"development"},
+            "profile": {"$ref":"#/$defs/Id"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id","status","priority","why","kind","vertical"],
+          "properties": {
+            "id": {"$ref":"#/$defs/Id"},
+            "status": {"enum":["draft","active","paused","retired"]},
+            "priority": {"type":"integer","minimum":1,"maximum":5},
+            "why": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+            "kind": {"const":"balance"},
+            "vertical": {"$ref":"#/$defs/Id"}
+          }
+        }
+      ]
+    },
+    "Rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","target","name","meaning","kind","policy","unit","span","threshold","since","warningPct"],
+      "properties": {
+        "id": {"$ref":"#/$defs/Id"},
+        "target": {"$ref":"#/$defs/Id"},
+        "name": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "meaning": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "kind": {"enum":["practice","outcome","care","cost"]},
+        "policy": {"enum":["max_gap","min_days","min_minutes","max_minutes"]},
+        "unit": {"enum":["day","month"]},
+        "span": {"type":"integer","minimum":1,"maximum":3650},
+        "threshold": {"anyOf":[{"type":"integer","minimum":1,"maximum":5256000},{"type":"null"}]},
+        "since": {"type":"string","format":"date"},
+        "warningPct": {"type":"integer","minimum":1,"maximum":99}
+      }
+    },
+    "Coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","rule","from","to","source"],
+      "properties": {
+        "id": {"$ref":"#/$defs/Id"},
+        "rule": {"$ref":"#/$defs/Id"},
+        "from": {"type":"string","format":"date"},
+        "to": {"type":"string","format":"date"},
+        "source": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"}
+      }
+    },
+    "Signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","rule","day","value","experience","basis"],
+      "properties": {
+        "id": {"$ref":"#/$defs/Id"},
+        "rule": {"$ref":"#/$defs/Id"},
+        "day": {"type":"string","format":"date"},
+        "value": {"type":"integer","minimum":1,"maximum":1440},
+        "experience": {"anyOf":[{"$ref":"#/$defs/Id"},{"type":"null"}]},
+        "basis": {"$ref":"#/$defs/Id"}
+      }
+    },
+    "Proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "origin",
+        "source",
+        "state",
+        "hypothesis",
+        "check",
+        "activityKind",
+        "minutes",
+        "energy",
+        "targets",
+        "capabilities",
+        "resources",
+        "forecasts",
+        "effects",
+        "constraints"
+      ],
+      "properties": {
+        "id": {"$ref":"#/$defs/Id"},
+        "title": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "origin": {"enum":["owner","agent","external"]},
+        "source": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "state": {"enum":["suggested","eligible","paused","retired"]},
+        "hypothesis": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "check": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "activityKind": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "minutes": {"type":"integer","minimum":1,"maximum":1440},
+        "energy": {"type":"integer","minimum":0,"maximum":3},
+        "targets": {"type":"array","items":{"$ref":"#/$defs/Id"},"minItems":1,"uniqueItems":true},
+        "capabilities": {"type":"array","items":{"$ref":"#/$defs/Id"},"minItems":0,"uniqueItems":true},
+        "resources": {"type":"array","items":{"$ref":"#/$defs/Id"},"minItems":0,"uniqueItems":true},
+        "forecasts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["rule","value"],
+            "properties": {"rule":{"$ref":"#/$defs/Id"},"value":{"type":"integer","minimum":1,"maximum":1440}}
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["vertical","impact","note"],
+            "properties": {
+              "vertical": {"$ref":"#/$defs/Id"},
+              "impact": {"enum":["supports","strains","mixed"]},
+              "note": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"}
+            }
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "constraints": {
+          "type": "array",
+          "items": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      }
+    },
+    "Day": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","day","budget","energy"],
+      "properties": {
+        "id": {"$ref":"#/$defs/Id"},
+        "day": {"type":"string","format":"date"},
+        "budget": {"type":"integer","minimum":0,"maximum":1440},
+        "energy": {"type":"integer","minimum":0,"maximum":3}
+      }
+    },
+    "Decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","day","proposal","choice","reason","minutes","state","reviewOn"],
+      "properties": {
+        "id": {"$ref":"#/$defs/Id"},
+        "day": {"type":"string","format":"date"},
+        "proposal": {"anyOf":[{"$ref":"#/$defs/Id"},{"type":"null"}]},
+        "choice": {"enum":["reserve","decline","defer","rest"]},
+        "reason": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "minutes": {"type":"integer","minimum":0,"maximum":1440},
+        "state": {"enum":["open","cancelled","settled"]},
+        "reviewOn": {"anyOf":[{"type":"string","format":"date"},{"type":"null"}]}
+      }
+    },
+    "Experience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "activity",
+        "kind",
+        "day",
+        "period",
+        "mode",
+        "minutes",
+        "charged",
+        "decision",
+        "capabilities",
+        "resources",
+        "effects",
+        "basis",
+        "result"
+      ],
+      "properties": {
+        "id": {"$ref":"#/$defs/Id"},
+        "activity": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "kind": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "day": {"anyOf":[{"type":"string","format":"date"},{"type":"null"}]},
+        "period": {"anyOf":[{"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},{"type":"null"}]},
+        "mode": {"enum":["unaided","ai","human","mixed","unspecified"]},
+        "minutes": {"anyOf":[{"type":"integer","minimum":0,"maximum":1440},{"type":"null"}]},
+        "charged": {"type":"boolean"},
+        "decision": {"anyOf":[{"$ref":"#/$defs/Id"},{"type":"null"}]},
+        "capabilities": {"type":"array","items":{"$ref":"#/$defs/Id"},"minItems":0,"uniqueItems":true},
+        "resources": {"type":"array","items":{"$ref":"#/$defs/Id"},"minItems":0,"uniqueItems":true},
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["vertical","impact","note"],
+            "properties": {
+              "vertical": {"$ref":"#/$defs/Id"},
+              "impact": {"enum":["supports","strains","mixed"]},
+              "note": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"}
+            }
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "basis": {"type":"array","items":{"$ref":"#/$defs/Id"},"minItems":1,"uniqueItems":true},
+        "result": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"}
+      }
+    },
+    "Review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","decision","asOf","result","note","basis"],
+      "properties": {
+        "id": {"$ref":"#/$defs/Id"},
+        "decision": {"$ref":"#/$defs/Id"},
+        "asOf": {"type":"string","format":"date"},
+        "result": {"enum":["helped","mixed","did_not_help","inconclusive"]},
+        "note": {"type":"string","minLength":1,"maxLength":1200,"pattern":"\\S"},
+        "basis": {"type":"array","items":{"$ref":"#/$defs/Id"},"minItems":1,"uniqueItems":true}
+      }
+    },
+    "Id": {"type":"string","pattern":"^[A-Za-z][A-Za-z0-9_-]{0,63}$"}
+  }
+}

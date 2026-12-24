@@ -13,3 +13,7 @@ I use [GitHub Projects](https://github.com/users/rtraba/projects/1/views/1) to s
 I discuss progress and priorities with an AI assistant. The [working agreement](AGENTS.md) explains how we keep the record useful with minimal effort. The goal is to spend my time learning and applying what I learn.
 
 Over time, the record can show which resources I considered, what changed my thinking and what I built along the way. Links to work published elsewhere can become part of a professional portfolio.
+
+## Design work
+
+[Multidimensional personal development · Specification 0.1](docs/personal-development/v0.1/README.md) defines a proposed independent application for deciding where to spend limited attention. It includes a data contract, worked examples, acceptance tests and a [Spanish project handoff](docs/personal-development/v0.1/START-HERE.es.md). The examples are synthetic.
